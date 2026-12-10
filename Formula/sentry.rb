@@ -1,26 +1,26 @@
 class Sentry < Formula
   desc "Sentry command-line tool for error monitoring and debugging"
   homepage "https://cli.sentry.dev"
-  version "4.7.0"
+  version "4.8.0"
   license "FSL-1.1-Apache-2.0"
 
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/getsentry/toolkit/releases/download/cli@4.7.0/sentry-darwin-arm64.gz"
-      sha256 "0be6682d365b22609f5624e65c92df572e1001b3f3707c268947d205cdd970ce"
+      url "https://github.com/getsentry/toolkit/releases/download/cli@4.8.0/sentry-darwin-arm64.gz"
+      sha256 "d034ca24eacdab919f676def2a94da72655a971de9e299ea8760f5902441ee64"
     elsif Hardware::CPU.intel?
-      url "https://github.com/getsentry/toolkit/releases/download/cli@4.7.0/sentry-darwin-x64.gz"
-      sha256 "ad8d2273bc8d932273a8a0d17a132e74d91a1ce1114fa64d55930c32a19ee881"
+      url "https://github.com/getsentry/toolkit/releases/download/cli@4.8.0/sentry-darwin-x64.gz"
+      sha256 "50282ff636e11fedbe65c77649337b811f45acba5801d1086bc1b7c1ce1a7f1f"
     else
       raise "Unsupported macOS CPU architecture: #{Hardware::CPU.type}"
     end
   elsif OS.linux?
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/getsentry/toolkit/releases/download/cli@4.7.0/sentry-linux-arm64.gz"
-      sha256 "3492a93130caf021ce3005699bc9f41a92ddedecd69b24a3625e9d6425687671"
+      url "https://github.com/getsentry/toolkit/releases/download/cli@4.8.0/sentry-linux-arm64.gz"
+      sha256 "98ff5f27c61c94660482547113e665311fab878327069ea14283abf87e6e1ae2"
     elsif Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/getsentry/toolkit/releases/download/cli@4.7.0/sentry-linux-x64.gz"
-      sha256 "99822e725f0eed3d4030ce3749bc76ecd280fdb4178818ebd3d036ca8246197b"
+      url "https://github.com/getsentry/toolkit/releases/download/cli@4.8.0/sentry-linux-x64.gz"
+      sha256 "71314067cc08a5083526055ec966b4e52d560d04d0d02c28cbbef1cbd9e7ddcf"
     else
       raise "Unsupported Linux CPU architecture: #{Hardware::CPU.type} (only 64-bit arm and x86_64 are supported)"
     end
@@ -37,8 +37,9 @@ class Sentry < Formula
     # are cleaned up by `brew uninstall`. Writing into $HOME from
     # post_install does not work: it runs under a throwaway HOME.
     generate_completions_from_executable(bin/"sentry", "cli", "completion")
-    # Run as `sentry-cli`, the binary says the command is now `sentry`
-    # and exits 1, so v3 scripts don't get "command not found".
+    # Run as `sentry-cli`, the binary runs as `sentry` and warns that
+    # the command is now `sentry`, so v3 scripts don't get "command
+    # not found".
     bin.install_symlink "sentry" => "sentry-cli" unless other_sentry_cli?
   end
 
@@ -69,7 +70,9 @@ class Sentry < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/sentry --version").chomp
     if (bin/"sentry-cli").exist?
-      assert_match "sentry-cli is now sentry", shell_output("#{bin}/sentry-cli --version 2>&1", 1)
+      output = shell_output("#{bin}/sentry-cli --version 2>&1")
+      assert_match version.to_s, output
+      assert_match "sentry-cli is now sentry", output
     end
   end
 end
