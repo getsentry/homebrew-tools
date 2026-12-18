@@ -1,24 +1,24 @@
 class Craft < Formula
   desc "Universal release tool"
   homepage "https://craft.sentry.dev"
-  version "3.21.0"
+  version "3.22.0"
   license "MIT"
   depends_on "git"
 
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/getsentry/craft/releases/download/3.21.0/craft-darwin-arm64.gz"
-      sha256 "25e38ccfc69adbbbfc04edf1f91eabde06525cd9f586b78d6119e1210575fb13"
+      url "https://github.com/getsentry/craft/releases/download/3.22.0/craft-darwin-arm64.gz"
+      sha256 "ddd0f3cf6d1a379527e9ba11bd1de96d94bcfc4a79ba406b7725a2b13c0f1df8"
     else
       raise "Unsupported macOS CPU architecture"
     end
   elsif OS.linux?
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/getsentry/craft/releases/download/3.21.0/craft-linux-arm64.gz"
-      sha256 "880c7e0492f107f9b773b2230cf2a5beb1f3a344b7884498d438fae57306f00d"
+      url "https://github.com/getsentry/craft/releases/download/3.22.0/craft-linux-arm64.gz"
+      sha256 "e0fe90f25fb2803717786fbbe877473079544afdbface9b5ae411275ae42e93f"
     elsif Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/getsentry/craft/releases/download/3.21.0/craft-linux-x64.gz"
-      sha256 "63ffd96bfc8a9c93be532b5d84a0389f5161984987975fc863493ec5bb08ed04"
+      url "https://github.com/getsentry/craft/releases/download/3.22.0/craft-linux-x64.gz"
+      sha256 "eeede10d07df03b31c3bfac2de8904229f0792ed27efe21370c4b4289cbaec23"
     else
       raise "Unsupported Linux CPU architecture"
     end
