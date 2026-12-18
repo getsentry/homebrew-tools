@@ -1,26 +1,26 @@
 class Sentry < Formula
   desc "Sentry command-line tool for error monitoring and debugging"
   homepage "https://cli.sentry.dev"
-  version "4.8.0"
+  version "4.9.0"
   license "FSL-1.1-Apache-2.0"
 
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/getsentry/toolkit/releases/download/cli@4.8.0/sentry-darwin-arm64.gz"
-      sha256 "d034ca24eacdab919f676def2a94da72655a971de9e299ea8760f5902441ee64"
+      url "https://github.com/getsentry/toolkit/releases/download/cli@4.9.0/sentry-darwin-arm64.gz"
+      sha256 "bd497f96dae91de54e0693d3c5ac7f42a56100a75efddc35872b80a5cec8debc"
     elsif Hardware::CPU.intel?
-      url "https://github.com/getsentry/toolkit/releases/download/cli@4.8.0/sentry-darwin-x64.gz"
-      sha256 "50282ff636e11fedbe65c77649337b811f45acba5801d1086bc1b7c1ce1a7f1f"
+      url "https://github.com/getsentry/toolkit/releases/download/cli@4.9.0/sentry-darwin-x64.gz"
+      sha256 "a4a224c0f90d90dcc175a29bd73a11d8f00319593d4594c2f2638e011af26bc9"
     else
       raise "Unsupported macOS CPU architecture: #{Hardware::CPU.type}"
     end
   elsif OS.linux?
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/getsentry/toolkit/releases/download/cli@4.8.0/sentry-linux-arm64.gz"
-      sha256 "98ff5f27c61c94660482547113e665311fab878327069ea14283abf87e6e1ae2"
+      url "https://github.com/getsentry/toolkit/releases/download/cli@4.9.0/sentry-linux-arm64.gz"
+      sha256 "b2e0fee40fa6ce24ffca3d43e6479a35ecdb0f66014beabdd4359b123780a34a"
     elsif Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/getsentry/toolkit/releases/download/cli@4.8.0/sentry-linux-x64.gz"
-      sha256 "71314067cc08a5083526055ec966b4e52d560d04d0d02c28cbbef1cbd9e7ddcf"
+      url "https://github.com/getsentry/toolkit/releases/download/cli@4.9.0/sentry-linux-x64.gz"
+      sha256 "a4bdf23214d962df0989ca28d7b0df44bc7f26f93f687595e5235788646cccc8"
     else
       raise "Unsupported Linux CPU architecture: #{Hardware::CPU.type} (only 64-bit arm and x86_64 are supported)"
     end
